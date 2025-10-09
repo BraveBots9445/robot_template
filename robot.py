@@ -23,7 +23,7 @@ class MyRobot(wpilib.TimedRobot):
         self.controller = wpilib.XboxController(0)
         self.timer = wpilib.Timer()
         self.rightgroup.setInverted(True)
-
+        self.forwardBack = 1
     def autonomousInit(self):
         self.table.putString("output", "autonomousInit")
         self.timer.restart()
@@ -44,13 +44,14 @@ class MyRobot(wpilib.TimedRobot):
     def teleopPeriodic(self):
         self.table.putString("output", "teleopPeriodic")
         self.robotDrive.arcadeDrive(
-            -self.controller.getLeftY() / 2, -self.controller.getRightX() / 4
+            -self.controller.getLeftY() / 2, -self.controller.getRightX() / 2
         )
         if self.controller.getBButton():
-            self.robotDrive.tankDrive(0.5, 0, False)
+            self.robotDrive.tankDrive(0.5 * self.forwardBack, 0, False)
         if self.controller.getXButton():
-            self.robotDrive.tankDrive(0, 0.5, False)
-
+            self.robotDrive.tankDrive(0, 0.5 * self.forwardBack, False)
+        if self.controller.getAButtonPressed():
+            self.forwardBack = self.forwardBack * -1
     def teleopExit(self):
         self.table.putString("output", "teleopExit")
 
